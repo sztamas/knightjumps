@@ -8,7 +8,7 @@ It is probably worth pushing to GitHub, then maybe I will clean up the code and 
 
 The usually latest version can be found at:
 
-http://tamas-szabo.com/knightjumps/
+https://tamas-szabo.com/demos/knightjumps/
 
 and it currently looks like this:
 
