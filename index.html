@@ -19,7 +19,12 @@
                google: { families: [ 'Paprika', 'Sanchez' ] },
                fontactive: function(fontFamily, fontDescription) {
                  if (fontFamily == 'Sanchez') {
-                   main();
+                   // A cached font can be ready before js/main.js has run.
+                   if (window.main) {
+                     main();
+                   } else {
+                     document.addEventListener('DOMContentLoaded', function() { main(); });
+                   }
                  }
                }
             };
@@ -52,6 +57,14 @@
         <canvas id="myCanvas" width="640" height="640" style="border:1px solid black;margin: 25px;">
             Sorry, but your browser doesn't support HTML5 Canvas.
         </canvas>
+
+        <footer>
+            <span><strong>&copy;</strong> 2012&ndash;2026, Tamas Szabo</span>
+            <a href="https://github.com/sztamas/knightjumps" target="_blank" rel="noopener">
+                <img src="img/Octocat.jpg">
+                Source Code
+            </a>
+        </footer>
 
 
 
