@@ -19,7 +19,12 @@
                google: { families: [ 'Paprika', 'Sanchez' ] },
                fontactive: function(fontFamily, fontDescription) {
                  if (fontFamily == 'Sanchez') {
-                   main();
+                   // A cached font can be ready before js/main.js has run.
+                   if (window.main) {
+                     main();
+                   } else {
+                     document.addEventListener('DOMContentLoaded', function() { main(); });
+                   }
                  }
                }
             };
