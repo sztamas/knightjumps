@@ -1,0 +1,12 @@
+{
+  "name": "knightjumps",
+  "private": true,
+  "description": "Visualisation of the Knight movements on the chess board",
+  "scripts": {
+    "build": "coffee -c -o js coffee",
+    "watch": "coffee -w -c -o js coffee"
+  },
+  "devDependencies": {
+    "coffeescript": "^2.7.1"
+  }
+}
