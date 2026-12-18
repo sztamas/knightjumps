@@ -63,7 +63,7 @@ jobs:
       - name: Build
         run: |
           mkdir build
-          cp -R index.html css img js build/
+          cp -R index.html css fonts img js build/
 
       # Page view counting for the whole site lives in its /goatcounter.js (the
       # tamas-szabo.com repo); the app only needs the tag that loads it.

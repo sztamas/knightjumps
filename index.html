@@ -8,31 +8,6 @@
 
         <link rel="stylesheet" href="css/normalize.min.css">
         <link rel="stylesheet" href="css/main.css">
-
-        <!-- Google Web Front Loader -->
-        <script type="text/javascript">
-            WebFontConfig = {
-               google: { families: [ 'Paprika', 'Sanchez' ] },
-               fontactive: function(fontFamily, fontDescription) {
-                 if (fontFamily == 'Sanchez') {
-                   // A cached font can be ready before js/main.js has run.
-                   if (window.main) {
-                     main();
-                   } else {
-                     document.addEventListener('DOMContentLoaded', function() { main(); });
-                   }
-                 }
-               }
-            };
-            (function() {
-                var wf = document.createElement('script');
-                wf.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
-                wf.type = 'text/javascript';
-                wf.async = 'true';
-                var s = document.getElementsByTagName('script')[0];
-                s.parentNode.insertBefore(wf, s);
-            })();
-        </script>
     </head>
     <body>
         <h1>Knight Jumps</h1>
@@ -58,5 +33,10 @@
 
         <script src="js/canvas_utils.js"></script>
         <script src="js/main.js"></script>
+        <script>
+            // The board is drawn on a canvas, which doesn't redraw when a font arrives
+            // later: wait for Sanchez, and draw anyway if it fails to load.
+            document.fonts.load("16px 'Sanchez'").finally(main);
+        </script>
     </body>
 </html>

@@ -55,6 +55,25 @@ textarea {
    Author's custom styles
    ========================================================================== */
 
+/* Served from fonts/ instead of Google Fonts: Fontsource 5.3.1, Latin only, under the
+   SIL Open Font License (fonts/OFL-*.txt). Paprika is the page's text; Sanchez the
+   numbers on the board, which main() waits for (index.html). */
+@font-face {
+    font-family: 'Paprika';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(../fonts/paprika-latin-400-normal.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'Sanchez';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(../fonts/sanchez-latin-400-normal.woff2) format('woff2');
+}
+
 /* As wide as the board (640px and its border), and lined up with it */
 footer {
     width: 642px;
