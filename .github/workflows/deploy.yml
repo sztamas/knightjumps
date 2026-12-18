@@ -58,13 +58,12 @@ jobs:
           persist-credentials: false
 
       # Nothing to compile: js/ holds the JavaScript compiled from coffee/ (CoffeeScript
-      # 1.6.3), committed. Only these go up, so the CoffeeScript sources, README,
-      # .htaccess and .github stay out of the bucket.
+      # 1.6.3), committed. Only these go up, so the CoffeeScript sources, README and
+      # .github stay out of the bucket.
       - name: Build
         run: |
           mkdir build
-          cp -R index.html 404.html favicon.ico apple-touch-icon*.png humans.txt \
-            robots.txt crossdomain.xml css img js build/
+          cp -R index.html css img js build/
 
       # Page view counting for the whole site lives in its /goatcounter.js (the
       # tamas-szabo.com repo); the app only needs the tag that loads it.
